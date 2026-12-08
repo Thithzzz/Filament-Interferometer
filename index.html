@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080912">
+  <meta name="description" content="Enter the lab and learn to control interference waves in Filament Interferometer.">
+  <title>Filament Interferometer — Research Terminal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="terminal">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Filament Interferometer home">
+        <span class="wordmark-icon" aria-hidden="true">F</span>
+        <span>FI<span class="wordmark-divider">/</span>RESEARCH</span>
+      </a>
+      <div class="system-status">
+        <span class="status-light" aria-hidden="true"></span>
+        <span>SYSTEM ONLINE</span>
+        <span class="status-divider" aria-hidden="true"></span>
+        <span class="sector-label">SECTOR 07</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="game-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> EXPERIMENT 01 <span class="eyebrow-dot" aria-hidden="true">/</span> WAVE DYNAMICS</p>
+        <h1 id="game-title">FILAMENT<br><span>INTERFEROMETER</span></h1>
+        <p class="description">
+          Enter a quiet corner of the future, where light behaves like a living thing.
+          Learn to guide interference waves and bring delicate filaments into harmony.
+        </p>
+
+        <button class="start-button" id="start-button" type="button" aria-controls="welcome-panel level-select-screen arena-screen" aria-expanded="false">
+          <span>START GAME</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="button-hint">YOUR FIRST EXPERIMENT AWAITS</p>
+
+        <section class="welcome-panel" id="welcome-panel" aria-live="polite" hidden>
+          <p class="welcome-label"><span class="status-light" aria-hidden="true"></span> CONNECTION ESTABLISHED</p>
+          <h2>Welcome, Operator.</h2>
+          <p>
+            Your lab is ready. In this experiment, you’ll learn how interference waves
+            respond to your control and discover how to align their filaments.
+            Take a breath—this is your introduction, not a level.
+          </p>
+        </section>
+      </div>
+
+      <div class="visual-panel" aria-label="Abstract visualization of interference waves">
+        <div class="panel-topline">
+          <span>LIVE WAVE VISUALIZATION</span>
+          <span class="panel-index">FIG. 01</span>
+        </div>
+        <div class="wave-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="wave-core"></div>
+          <span class="wave-point point-one"></span>
+          <span class="wave-point point-two"></span>
+          <span class="wave-point point-three"></span>
+          <span class="axis axis-horizontal"></span>
+          <span class="axis axis-vertical"></span>
+          <span class="crosshair crosshair-one">+</span>
+          <span class="crosshair crosshair-two">+</span>
+        </div>
+        <div class="panel-footer">
+          <span><span class="legend-dot cyan-dot"></span> PHASE A</span>
+          <span><span class="legend-dot violet-dot"></span> PHASE B</span>
+          <span class="wave-readout">λ  486.2 nm</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="level-select-screen" id="level-select-screen" aria-labelledby="level-select-title" hidden>
+      <div class="level-select-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> RESEARCH PROGRAM <span class="eyebrow-dot" aria-hidden="true">/</span> SELECT EXPERIMENT</p>
+          <h2 id="level-select-title">CHOOSE YOUR LEVEL</h2>
+          <p class="arena-intro">Choose any experiment and begin directly.</p>
+        </div>
+        <button class="back-button" id="level-select-back-button" type="button">
+          <span aria-hidden="true">←</span> MAIN MENU
+        </button>
+      </div>
+      <div class="level-options">
+        <button class="level-option" id="level-1-button" type="button">
+          <span class="level-option-label">LEVEL 01</span>
+          <strong>INTERFERENCE ARENA</strong>
+          <span class="level-option-status" id="level-1-status">UNLOCKED · PLAY</span>
+        </button>
+        <button class="level-option" id="level-2-button" type="button">
+          <span class="level-option-label">LEVEL 02</span>
+          <strong>MULTI-NODE CHALLENGE</strong>
+          <span class="level-option-status" id="level-2-status">UNLOCKED · PLAY</span>
+        </button>
+        <button class="level-option" id="level-3-button" type="button">
+          <span class="level-option-label">LEVEL 03</span>
+          <strong>TEMPERATURE CONTROL</strong>
+          <span class="level-option-status" id="level-3-status">UNLOCKED · PLAY</span>
+        </button>
+        <button class="level-option" id="level-4-button" type="button">
+          <span class="level-option-label">LEVEL 04</span>
+          <strong>DUAL WAVE CHALLENGE</strong>
+          <span class="level-option-status" id="level-4-status">UNLOCKED · PLAY</span>
+        </button>
+        <button class="level-option" id="level-5-button" type="button">
+          <span class="level-option-label">LEVEL 05</span>
+          <strong>FINAL LABORATORY</strong>
+          <span class="level-option-status" id="level-5-status">UNLOCKED · PLAY</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="arena-screen" id="arena-screen" aria-label="Game arena" hidden>
+      <div class="arena-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> EXPERIMENT <span id="experiment-number">01</span> <span class="eyebrow-dot" aria-hidden="true">/</span> ACTIVE</p>
+          <h2 id="arena-title">INTERFERENCE ARENA</h2>
+          <p class="arena-intro" id="arena-intro">Guide the wave route with the arrow keys. Set phase to 180°, then reach each glowing node within 6 seconds to activate it for +50 points.</p>
+        </div>
+        <button class="back-button" id="back-button" type="button">
+          <span aria-hidden="true">←</span> BACK TO MENU
+        </button>
+      </div>
+
+      <div class="game-hud" aria-label="Game status">
+        <div class="hud-card">
+          <span class="hud-label">LEVEL</span>
+          <span class="hud-value"><span id="level-number">01</span> <span class="hud-caption">/ 04</span></span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">SCORE</span>
+          <span class="hud-value" id="score-value" aria-live="polite">0000</span>
+        </div>
+        <div class="hud-card temperature-card" id="temperature-card">
+          <div class="energy-heading">
+            <span class="hud-label">ANODE TEMP</span>
+            <span class="temperature-value" id="temperature-value">35°C</span>
+          </div>
+          <div class="energy-meter temperature-meter" id="temperature-meter" role="meter" aria-label="Glass anode temperature" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+            <span id="temperature-fill"></span>
+          </div>
+          <span class="temperature-target" id="temperature-target" hidden>TARGET 60-70°C</span>
+          <span class="temperature-status" id="temperature-status" aria-live="polite" hidden>TOO LOW</span>
+          <div class="temperature-progress" id="temperature-progress" role="progressbar" aria-label="Time maintained within target temperature" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" hidden>
+            <span id="temperature-progress-fill"></span>
+          </div>
+        </div>
+        <div class="hud-card interference-card" id="interference-card">
+          <div class="interference-heading">
+            <span class="hud-label">INTERFERENCE</span>
+            <span class="phase-readout" id="phase-readout" aria-label="Wave phase; destructive target 180 degrees">
+              <span>PHASE</span>
+              <span class="phase-value" id="phase-value" aria-live="polite">000°</span>
+            </span>
+          </div>
+          <span class="interference-value" id="interference-value" aria-live="polite">STANDBY</span>
+          <span class="dual-wave-pulse-status" id="level-4-pulse-status" hidden>
+            NEXT PULSE · 8s
+          </span>
+          <div class="dual-wave-progress" id="dual-wave-progress" role="status" aria-live="polite" hidden>
+            <span class="dual-wave-indicator cyan-wave-indicator" id="cyan-wave-indicator">CYAN WAVE · WAITING</span>
+            <span class="dual-wave-indicator purple-wave-indicator" id="purple-wave-indicator">PURPLE WAVE · WAITING</span>
+            <span class="dual-wave-timing" id="dual-wave-timing">TIMING · ALIGN BOTH WAVES</span>
+          </div>
+          <div class="node-progress">
+            <span class="node-progress-value" id="node-progress-value" aria-live="polite">NODES 0/3</span>
+            <div class="node-progress-track" id="node-progress-meter" role="progressbar" aria-label="Activated interference nodes" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+              <span id="node-progress-fill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="hud-card energy-card">
+          <div class="energy-heading">
+            <span class="hud-label">ENERGY</span>
+            <span class="energy-value" id="energy-value">100%</span>
+          </div>
+          <div class="energy-meter" id="energy-meter" role="meter" aria-label="Energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <span id="energy-fill"></span>
+          </div>
+          <span class="energy-usage" id="energy-usage" hidden></span>
+          <span class="energy-warning" id="energy-warning" aria-live="polite" hidden>Low Energy!</span>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas class="arena-canvas" id="game-canvas" width="960" height="540" aria-label="Level 1 laboratory arena. Use the arrow keys to align the wave-splitter with the point where cyan and purple waves meet.">
+          Your browser does not support HTML Canvas.
+        </canvas>
+      </div>
+
+      <div class="arena-controls" aria-label="Controls">
+        <span class="control-instructions" id="control-instructions">ARROWS MOVE • A -30° / D +30° • TARGET 180°</span>
+        <span class="key-group" aria-hidden="true">
+          <kbd>↑</kbd>
+          <span><kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd></span>
+        </span>
+        <span class="arena-hint"><span class="legend-dot cyan-dot"></span> <span id="interception-message" aria-live="polite">ALIGN AT MEETING POINT OR REACH CHARGED NODES</span></span>
+      </div>
+
+      <div class="level-complete-overlay" id="level-complete-overlay" hidden>
+        <section class="level-complete-card" role="dialog" aria-modal="true" aria-labelledby="level-complete-title">
+          <p class="eyebrow" id="level-complete-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> EXPERIMENT COMPLETE</p>
+          <h2 id="level-complete-title">LEVEL 1 COMPLETE</h2>
+          <p class="level-complete-message" id="level-complete-message">All interference nodes are online. Level 2 is now unlocked.</p>
+          <button class="start-button" id="continue-level-button" type="button">
+            <span>CONTINUE TO LEVEL 2</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="back-button victory-back-button" id="victory-back-button" type="button" hidden>
+            BACK TO LEVEL SELECTION
+          </button>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>FILAMENT INTERFEROMETER <span class="footer-separator">/</span> RESEARCH TERMINAL</span>
+      <span>INITIALIZING CURIOSITY <span class="pulse-dots" aria-hidden="true">•••</span></span>
+    </footer>
+  </main>
+</body>
+</html>
